@@ -1,0 +1,126 @@
+# =====================================================================
+#  NextEnchantsControl - Configuration
+#  Author : vehector
+#  MC     : 1.21.x  |  Java 21
+#
+#  WHAT THIS PLUGIN DOES
+#  ---------------------
+#  Prevents enchantment EFFECTS from triggering while a player stands
+#  inside a region. It works by temporarily stripping the blocked
+#  enchantments from the items in the player's inventory while inside
+#  the region and restoring them when the player leaves.
+#
+#  Supports:
+#    - Vanilla enchantments (sharpness, protection, fire_aspect, ...)
+#    - EcoEnchants (telekinesis, drill, voidhook, ...)
+#    - AdvancedEnchantments / other lore-based enchant plugins
+#      (matched against item lore as a best-effort fallback)
+#
+#  All dependencies are SOFT: if WorldGuard, ProtectionStones,
+#  EcoEnchants or AdvancedEnchantments are not installed, the plugin
+#  will simply skip that part instead of breaking.
+# =====================================================================
+
+settings:
+  # Ticks between full inventory re-scans for online players (20 = 1 second)
+  scan-interval: 20
+
+  # Cooldown (seconds) between "enchant blocked" messages per player
+  message-cooldown: 4
+
+  # Match enchantment names case-insensitively
+  case-insensitive: true
+
+  # Debug logging in console
+  debug: false
+
+messages:
+  prefix: '&8[&bNextEnchants&3Control&8] '
+  no-permission: '%prefix%&cYou don''t have permission to do that.'
+  player-only: '%prefix%&cOnly players can run this command.'
+  reloaded: '%prefix%&aConfiguration reloaded successfully.'
+  enchant-blocked: '%prefix%&cThe enchantment &e%enchant% &cis blocked in this region!'
+  list-header: '&8&m-------&r &bBlocked Enchants &8&m-------'
+  list-protectionstones: '&7ProtectionStones (global): &f%enchants%'
+  list-worldguard-region: '&7WG region &e%region%&7: &f%enchants%'
+  unknown-command: '%prefix%&cUnknown subcommand. Use &e/nextenchants&c.'
+  added: '%prefix%&aAdded &e%enchant% &ato &e%target%&a.'
+  removed: '%prefix%&aRemoved &e%enchant% &afrom &e%target%&a.'
+  already-present: '%prefix%&7&o%enchant% is already blocked in %target%.'
+  not-present: '%prefix%&7&o%enchant% was not blocked in %target%.'
+
+# =====================================================================
+#  PROTECTIONSTONES - GLOBAL
+#  -------------------------
+#  These enchantments will be blocked inside ANY ProtectionStones
+#  region across all worlds. There is no per-region configuration for
+#  ProtectionStones (this is by design, requested by the user).
+# =====================================================================
+protectionstones:
+  enabled: true
+  blocked-enchants:
+    # ---- Vanilla examples ----
+    - sharpness
+    - sweeping_edge
+    - fire_aspect
+    # ---- EcoEnchants examples ----
+    - telekinesis
+    - drill
+    - voidhook
+    # ---- AdvancedEnchantments examples (matched by lore) ----
+    - blast
+    - lifesteal
+
+# =====================================================================
+#  WORLDGUARD - PER REGION
+#  -----------------------
+#  Each WorldGuard region is configured INDIVIDUALLY using its region
+#  ID (the same ID you use with /rg info <id>). Region IDs are always
+#  lowercase. Add as many regions as you need below.
+# =====================================================================
+worldguard:
+  enabled: true
+  regions:
+    # ---- Example region: spawn ----
+    spawn:
+      blocked-enchants:
+        # Vanilla
+        - sharpness
+        - fire_aspect
+        - knockback
+        # EcoEnchants
+        - telekinesis
+        - drill
+        # AdvancedEnchantments
+        - blast
+
+    # ---- Example region: arena1 ----
+    arena1:
+      blocked-enchants:
+        - protection
+        - feather_falling
+        - sharpness
+        - lifesteal           # AdvancedEnchantments
+        - voidhook            # EcoEnchants
+
+    # ---- Example region: pvp_zone ----
+    pvp_zone:
+      blocked-enchants:
+        - thorns
+        - protection
+        - fire_protection
+        - blast_protection
+        - projectile_protection
+
+# =====================================================================
+#  VANILLA ENCHANT NAMES (reference - 1.21.x):
+#  protection, fire_protection, feather_falling, blast_protection,
+#  projectile_protection, respiration, aqua_affinity, thorns,
+#  depth_strider, frost_walker, binding_curse, soul_speed,
+#  swift_sneak, sharpness, smite, bane_of_arthropods, knockback,
+#  fire_aspect, looting, sweeping_edge, efficiency, silk_touch,
+#  unbreaking, fortune, power, punch, flame, infinity, luck_of_the_sea,
+#  lure, loyalty, impaling, riptide, channeling, multishot,
+#  quick_charge, piercing, mending, vanishing_curse, density,
+#  breach, wind_burst
+# =====================================================================
