@@ -1,0 +1,20 @@
+name: NextEnchantsControl
+version: '${project.version}'
+main: vehector.nextenchantscontrol.NextEnchantsControl
+api-version: '1.21'
+author: vehector
+description: Block enchantment effects (vanilla, EcoEnchants, AdvancedEnchantments) in WorldGuard and ProtectionStones regions.
+softdepend: [WorldGuard, WorldEdit, ProtectionStones, EcoEnchants, AdvancedEnchantments]
+commands:
+  nextenchants:
+    description: NextEnchantsControl main command
+    usage: /nextenchants <reload|list|block|unblock|info>
+    aliases: [nec, nextenchantscontrol]
+    permission: nextenchants.admin
+permissions:
+  nextenchants.admin:
+    description: Full admin access to NextEnchantsControl
+    default: op
+  nextenchants.bypass:
+    description: Bypass enchantment blocking in any region
+    default: false
